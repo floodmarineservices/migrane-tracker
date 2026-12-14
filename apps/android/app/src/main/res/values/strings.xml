@@ -1,0 +1,4 @@
+<resources>
+    <!-- Branding lives here and in apps/apple/Config/Branding.swift only. -->
+    <string name="app_name">Migrane Tracker</string>
+</resources>
