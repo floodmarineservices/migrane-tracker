@@ -1,0 +1,1096 @@
+{
+  "schema": "migrane-tracker.example-month.v1",
+  "synthetic": true,
+  "instructions": "Cross-platform acceptance fixture, not an API payload, real patient record or dosing example. Test units are placeholders. Map these domain objects in a test adapter. Never seed production. Tests must compute before comparing expected.",
+  "time_zone": "Europe/London",
+  "interval_start": "2026-11-01T00:00:00Z",
+  "interval_end_exclusive": "2026-12-01T00:00:00Z",
+  "generated_at": "2026-12-01T09:00:00Z",
+  "completeness_rule": "Daily review confirms the entire prior calendar day. Absent day = unknown. Only an explicit 08:00 check-in with full follow-up can enter the 12-hour comparison. The 08:00 snapshot is frozen and available at the cut-off.",
+  "episodes": [
+    {
+      "id": "M1",
+      "kind": "migraine",
+      "started_at": "2026-11-03T09:45:00Z",
+      "ended_at": "2026-11-03T14:15:00Z",
+      "pain_intervals": [
+        [
+          "2026-11-03T09:45:00Z",
+          "2026-11-03T14:15:00Z"
+        ]
+      ],
+      "pain_status": "present",
+      "peak_pain_0_to_10": 7,
+      "classification_history": [
+        {
+          "at": "2026-11-03T09:45:00Z",
+          "kind": "migraine"
+        }
+      ]
+    },
+    {
+      "id": "H1",
+      "kind": "headache",
+      "started_at": "2026-11-06T12:00:00Z",
+      "ended_at": "2026-11-06T13:00:00Z",
+      "pain_intervals": [
+        [
+          "2026-11-06T12:00:00Z",
+          "2026-11-06T13:00:00Z"
+        ]
+      ],
+      "pain_status": "present",
+      "peak_pain_0_to_10": 4,
+      "classification_history": [
+        {
+          "at": "2026-11-06T12:00:00Z",
+          "kind": "headache"
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "kind": "migraine",
+      "started_at": "2026-11-10T18:30:00Z",
+      "ended_at": "2026-11-11T02:30:00Z",
+      "pain_intervals": [
+        [
+          "2026-11-10T18:30:00Z",
+          "2026-11-11T02:30:00Z"
+        ]
+      ],
+      "pain_status": "present",
+      "peak_pain_0_to_10": 8,
+      "classification_history": [
+        {
+          "at": "2026-11-10T18:30:00Z",
+          "kind": "headache"
+        },
+        {
+          "at": "2026-11-10T19:15:00Z",
+          "kind": "migraine",
+          "confirmed_start": "2026-11-10T18:30:00Z"
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "kind": "migraine",
+      "started_at": "2026-11-16T11:15:00Z",
+      "ended_at": "2026-11-16T12:00:00Z",
+      "pain_intervals": [],
+      "pain_status": "explicitly_absent",
+      "peak_pain_0_to_10": 0,
+      "classification_history": [
+        {
+          "at": "2026-11-16T11:15:00Z",
+          "kind": "migraine"
+        }
+      ]
+    },
+    {
+      "id": "H2",
+      "kind": "headache",
+      "started_at": "2026-11-17T10:20:00Z",
+      "ended_at": "2026-11-17T12:20:00Z",
+      "pain_intervals": [
+        [
+          "2026-11-17T10:20:00Z",
+          "2026-11-17T12:20:00Z"
+        ]
+      ],
+      "pain_status": "present",
+      "peak_pain_0_to_10": 5,
+      "classification_history": [
+        {
+          "at": "2026-11-17T10:20:00Z",
+          "kind": "headache"
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "kind": "migraine",
+      "started_at": "2026-11-25T15:00:00Z",
+      "ended_at": "2026-11-25T18:00:00Z",
+      "pain_intervals": [
+        [
+          "2026-11-25T15:00:00Z",
+          "2026-11-25T18:00:00Z"
+        ]
+      ],
+      "pain_status": "present",
+      "peak_pain_0_to_10": 6,
+      "classification_history": [
+        {
+          "at": "2026-11-25T15:00:00Z",
+          "kind": "migraine"
+        }
+      ]
+    },
+    {
+      "id": "H3",
+      "kind": "headache",
+      "started_at": "2026-11-29T13:30:00Z",
+      "ended_at": "2026-11-29T14:00:00Z",
+      "pain_intervals": [
+        [
+          "2026-11-29T13:30:00Z",
+          "2026-11-29T14:00:00Z"
+        ]
+      ],
+      "pain_status": "present",
+      "peak_pain_0_to_10": 3,
+      "classification_history": [
+        {
+          "at": "2026-11-29T13:30:00Z",
+          "kind": "headache"
+        }
+      ]
+    }
+  ],
+  "symptoms": [
+    {
+      "id": "S3",
+      "symptom": "neck_stiffness",
+      "started_at": "2026-11-03T07:10:00Z",
+      "recorded_at": "2026-11-03T07:10:00Z",
+      "episode_id": "M1",
+      "link_confirmed_at": "2026-11-03T09:46:00Z",
+      "ended_at": null
+    },
+    {
+      "id": "S8",
+      "symptom": "neck_stiffness",
+      "started_at": "2026-11-08T07:10:00Z",
+      "recorded_at": "2026-11-08T07:10:00Z",
+      "episode_id": null,
+      "link_confirmed_at": null,
+      "ended_at": "2026-11-08T10:00:00Z"
+    },
+    {
+      "id": "S10",
+      "symptom": "neck_stiffness",
+      "started_at": "2026-11-10T07:10:00Z",
+      "recorded_at": "2026-11-10T07:10:00Z",
+      "episode_id": "M2",
+      "link_confirmed_at": "2026-11-10T19:15:00Z",
+      "ended_at": null
+    },
+    {
+      "id": "S15",
+      "symptom": "neck_stiffness",
+      "started_at": "2026-11-15T07:10:00Z",
+      "recorded_at": "2026-11-15T07:10:00Z",
+      "episode_id": null,
+      "link_confirmed_at": null,
+      "ended_at": "2026-11-15T10:00:00Z"
+    },
+    {
+      "id": "S22",
+      "symptom": "neck_stiffness",
+      "started_at": "2026-11-22T07:10:00Z",
+      "recorded_at": "2026-11-22T07:10:00Z",
+      "episode_id": null,
+      "link_confirmed_at": null,
+      "ended_at": "2026-11-22T10:00:00Z"
+    },
+    {
+      "id": "S25",
+      "symptom": "neck_stiffness",
+      "started_at": "2026-11-25T07:10:00Z",
+      "recorded_at": "2026-11-25T07:10:00Z",
+      "episode_id": "M4",
+      "link_confirmed_at": "2026-11-25T15:03:00Z",
+      "ended_at": null
+    },
+    {
+      "id": "S3B",
+      "symptom": "light_sensitivity",
+      "started_at": "2026-11-03T07:10:00Z",
+      "recorded_at": "2026-11-03T07:10:00Z",
+      "episode_id": "M1",
+      "link_confirmed_at": "2026-11-03T09:46:00Z",
+      "ended_at": "2026-11-03T14:15:00Z"
+    },
+    {
+      "id": "S16",
+      "symptom": "visual_disturbance",
+      "started_at": "2026-11-16T11:15:00Z",
+      "recorded_at": "2026-11-16T11:16:00Z",
+      "episode_id": "M3",
+      "link_confirmed_at": "2026-11-16T11:16:00Z",
+      "ended_at": "2026-11-16T12:00:00Z"
+    }
+  ],
+  "day_reviews": [
+    {
+      "date": "2026-11-01",
+      "complete_through": "2026-11-02T00:00:00Z",
+      "reviewed_at": "2026-11-02T07:00:00Z",
+      "morning_check_in": {
+        "as_of": "2026-11-01T08:00:00Z",
+        "neck_stiffness": false
+      },
+      "confirmed_no_headache_or_migraine": true
+    },
+    {
+      "date": "2026-11-03",
+      "complete_through": "2026-11-04T00:00:00Z",
+      "reviewed_at": "2026-11-04T07:00:00Z",
+      "morning_check_in": {
+        "as_of": "2026-11-03T08:00:00Z",
+        "neck_stiffness": true
+      },
+      "confirmed_no_headache_or_migraine": false
+    },
+    {
+      "date": "2026-11-04",
+      "complete_through": "2026-11-05T00:00:00Z",
+      "reviewed_at": "2026-11-05T07:00:00Z",
+      "morning_check_in": {
+        "as_of": "2026-11-04T08:00:00Z",
+        "neck_stiffness": false
+      },
+      "confirmed_no_headache_or_migraine": true
+    },
+    {
+      "date": "2026-11-05",
+      "complete_through": "2026-11-06T00:00:00Z",
+      "reviewed_at": "2026-11-06T07:00:00Z",
+      "morning_check_in": null,
+      "confirmed_no_headache_or_migraine": true
+    },
+    {
+      "date": "2026-11-06",
+      "complete_through": "2026-11-07T00:00:00Z",
+      "reviewed_at": "2026-11-07T07:00:00Z",
+      "morning_check_in": {
+        "as_of": "2026-11-06T08:00:00Z",
+        "neck_stiffness": false
+      },
+      "confirmed_no_headache_or_migraine": false
+    },
+    {
+      "date": "2026-11-08",
+      "complete_through": "2026-11-09T00:00:00Z",
+      "reviewed_at": "2026-11-09T07:00:00Z",
+      "morning_check_in": {
+        "as_of": "2026-11-08T08:00:00Z",
+        "neck_stiffness": true
+      },
+      "confirmed_no_headache_or_migraine": true
+    },
+    {
+      "date": "2026-11-09",
+      "complete_through": "2026-11-10T00:00:00Z",
+      "reviewed_at": "2026-11-10T07:00:00Z",
+      "morning_check_in": {
+        "as_of": "2026-11-09T08:00:00Z",
+        "neck_stiffness": false
+      },
+      "confirmed_no_headache_or_migraine": true
+    },
+    {
+      "date": "2026-11-10",
+      "complete_through": "2026-11-11T00:00:00Z",
+      "reviewed_at": "2026-11-11T07:00:00Z",
+      "morning_check_in": {
+        "as_of": "2026-11-10T08:00:00Z",
+        "neck_stiffness": true
+      },
+      "confirmed_no_headache_or_migraine": false
+    },
+    {
+      "date": "2026-11-11",
+      "complete_through": "2026-11-12T00:00:00Z",
+      "reviewed_at": "2026-11-12T07:00:00Z",
+      "morning_check_in": null,
+      "confirmed_no_headache_or_migraine": false
+    },
+    {
+      "date": "2026-11-13",
+      "complete_through": "2026-11-14T00:00:00Z",
+      "reviewed_at": "2026-11-14T07:00:00Z",
+      "morning_check_in": {
+        "as_of": "2026-11-13T08:00:00Z",
+        "neck_stiffness": false
+      },
+      "confirmed_no_headache_or_migraine": true
+    },
+    {
+      "date": "2026-11-14",
+      "complete_through": "2026-11-15T00:00:00Z",
+      "reviewed_at": "2026-11-15T07:00:00Z",
+      "morning_check_in": {
+        "as_of": "2026-11-14T08:00:00Z",
+        "neck_stiffness": false
+      },
+      "confirmed_no_headache_or_migraine": true
+    },
+    {
+      "date": "2026-11-15",
+      "complete_through": "2026-11-16T00:00:00Z",
+      "reviewed_at": "2026-11-16T07:00:00Z",
+      "morning_check_in": {
+        "as_of": "2026-11-15T08:00:00Z",
+        "neck_stiffness": true
+      },
+      "confirmed_no_headache_or_migraine": true
+    },
+    {
+      "date": "2026-11-16",
+      "complete_through": "2026-11-17T00:00:00Z",
+      "reviewed_at": "2026-11-17T07:00:00Z",
+      "morning_check_in": {
+        "as_of": "2026-11-16T08:00:00Z",
+        "neck_stiffness": false
+      },
+      "confirmed_no_headache_or_migraine": false
+    },
+    {
+      "date": "2026-11-17",
+      "complete_through": "2026-11-18T00:00:00Z",
+      "reviewed_at": "2026-11-18T07:00:00Z",
+      "morning_check_in": null,
+      "confirmed_no_headache_or_migraine": false
+    },
+    {
+      "date": "2026-11-19",
+      "complete_through": "2026-11-20T00:00:00Z",
+      "reviewed_at": "2026-11-20T07:00:00Z",
+      "morning_check_in": {
+        "as_of": "2026-11-19T08:00:00Z",
+        "neck_stiffness": false
+      },
+      "confirmed_no_headache_or_migraine": true
+    },
+    {
+      "date": "2026-11-20",
+      "complete_through": "2026-11-21T00:00:00Z",
+      "reviewed_at": "2026-11-21T07:00:00Z",
+      "morning_check_in": {
+        "as_of": "2026-11-20T08:00:00Z",
+        "neck_stiffness": false
+      },
+      "confirmed_no_headache_or_migraine": true
+    },
+    {
+      "date": "2026-11-21",
+      "complete_through": "2026-11-22T00:00:00Z",
+      "reviewed_at": "2026-11-22T07:00:00Z",
+      "morning_check_in": {
+        "as_of": "2026-11-21T08:00:00Z",
+        "neck_stiffness": false
+      },
+      "confirmed_no_headache_or_migraine": true
+    },
+    {
+      "date": "2026-11-22",
+      "complete_through": "2026-11-23T00:00:00Z",
+      "reviewed_at": "2026-11-23T07:00:00Z",
+      "morning_check_in": {
+        "as_of": "2026-11-22T08:00:00Z",
+        "neck_stiffness": true
+      },
+      "confirmed_no_headache_or_migraine": true
+    },
+    {
+      "date": "2026-11-24",
+      "complete_through": "2026-11-25T00:00:00Z",
+      "reviewed_at": "2026-11-25T07:00:00Z",
+      "morning_check_in": {
+        "as_of": "2026-11-24T08:00:00Z",
+        "neck_stiffness": false
+      },
+      "confirmed_no_headache_or_migraine": true
+    },
+    {
+      "date": "2026-11-25",
+      "complete_through": "2026-11-26T00:00:00Z",
+      "reviewed_at": "2026-11-26T07:00:00Z",
+      "morning_check_in": {
+        "as_of": "2026-11-25T08:00:00Z",
+        "neck_stiffness": true
+      },
+      "confirmed_no_headache_or_migraine": false
+    },
+    {
+      "date": "2026-11-26",
+      "complete_through": "2026-11-27T00:00:00Z",
+      "reviewed_at": "2026-11-27T07:00:00Z",
+      "morning_check_in": null,
+      "confirmed_no_headache_or_migraine": true
+    },
+    {
+      "date": "2026-11-27",
+      "complete_through": "2026-11-28T00:00:00Z",
+      "reviewed_at": "2026-11-28T07:00:00Z",
+      "morning_check_in": {
+        "as_of": "2026-11-27T08:00:00Z",
+        "neck_stiffness": false
+      },
+      "confirmed_no_headache_or_migraine": true
+    },
+    {
+      "date": "2026-11-29",
+      "complete_through": "2026-11-30T00:00:00Z",
+      "reviewed_at": "2026-11-30T07:00:00Z",
+      "morning_check_in": {
+        "as_of": "2026-11-29T08:00:00Z",
+        "neck_stiffness": false
+      },
+      "confirmed_no_headache_or_migraine": false
+    },
+    {
+      "date": "2026-11-30",
+      "complete_through": "2026-12-01T00:00:00Z",
+      "reviewed_at": "2026-12-01T07:00:00Z",
+      "morning_check_in": {
+        "as_of": "2026-11-30T08:00:00Z",
+        "neck_stiffness": false
+      },
+      "confirmed_no_headache_or_migraine": true
+    }
+  ],
+  "medication_events": [
+    {
+      "id": "D1",
+      "name": "Example A",
+      "purpose": "acute",
+      "status": "taken",
+      "taken_at": "2026-11-03T10:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": "M1",
+      "follow_up": {
+        "at": "2026-11-03T12:00:00Z",
+        "status": "better"
+      }
+    },
+    {
+      "id": "D2",
+      "name": "Example A",
+      "purpose": "acute",
+      "status": "taken",
+      "taken_at": "2026-11-06T12:15:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": "H1",
+      "follow_up": {
+        "at": "2026-11-06T14:15:00Z",
+        "status": "better"
+      }
+    },
+    {
+      "id": "D3",
+      "name": "Example A",
+      "purpose": "acute",
+      "status": "taken",
+      "taken_at": "2026-11-10T18:45:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": "M2",
+      "follow_up": {
+        "at": "2026-11-10T20:45:00Z",
+        "status": "same"
+      }
+    },
+    {
+      "id": "D4",
+      "name": "Example A",
+      "purpose": "acute",
+      "status": "taken",
+      "taken_at": "2026-11-10T22:30:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": "M2",
+      "follow_up": null
+    },
+    {
+      "id": "D5",
+      "name": "Example A",
+      "purpose": "acute",
+      "status": "taken",
+      "taken_at": "2026-11-17T10:45:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": "H2",
+      "follow_up": {
+        "at": "2026-11-17T12:45:00Z",
+        "status": "better"
+      }
+    },
+    {
+      "id": "D6",
+      "name": "Example A",
+      "purpose": "acute",
+      "status": "taken",
+      "taken_at": "2026-11-25T15:30:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": "M4",
+      "follow_up": null
+    },
+    {
+      "id": "P1",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-01T21:00:00Z",
+      "taken_at": "2026-11-01T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P3",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-03T21:00:00Z",
+      "taken_at": "2026-11-03T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P4",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-04T21:00:00Z",
+      "taken_at": "2026-11-04T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P5",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-05T21:00:00Z",
+      "taken_at": "2026-11-05T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P6",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-06T21:00:00Z",
+      "taken_at": "2026-11-06T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P8",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-08T21:00:00Z",
+      "taken_at": "2026-11-08T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P9",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-09T21:00:00Z",
+      "taken_at": "2026-11-09T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P10",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-10T21:00:00Z",
+      "taken_at": "2026-11-10T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P11",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "skipped",
+      "recorded_at": "2026-11-11T21:00:00Z",
+      "taken_at": null,
+      "amount": null,
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P13",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-13T21:00:00Z",
+      "taken_at": "2026-11-13T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P14",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-14T21:00:00Z",
+      "taken_at": "2026-11-14T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P15",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-15T21:00:00Z",
+      "taken_at": "2026-11-15T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P16",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-16T21:00:00Z",
+      "taken_at": "2026-11-16T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P17",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-17T21:00:00Z",
+      "taken_at": "2026-11-17T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P19",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-19T21:00:00Z",
+      "taken_at": "2026-11-19T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P20",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-20T21:00:00Z",
+      "taken_at": "2026-11-20T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P21",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-21T21:00:00Z",
+      "taken_at": "2026-11-21T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P22",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-22T21:00:00Z",
+      "taken_at": "2026-11-22T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P24",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-24T21:00:00Z",
+      "taken_at": "2026-11-24T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P25",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-25T21:00:00Z",
+      "taken_at": "2026-11-25T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P26",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-26T21:00:00Z",
+      "taken_at": "2026-11-26T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P27",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-27T21:00:00Z",
+      "taken_at": "2026-11-27T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P29",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-29T21:00:00Z",
+      "taken_at": "2026-11-29T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    },
+    {
+      "id": "P30",
+      "name": "Example P",
+      "purpose": "preventive",
+      "status": "taken",
+      "recorded_at": "2026-11-30T21:00:00Z",
+      "taken_at": "2026-11-30T21:00:00Z",
+      "amount": "1",
+      "unit": "test_unit",
+      "episode_id": null
+    }
+  ],
+  "weather": {
+    "provider": "synthetic",
+    "series_kind": "hourly_model_estimate",
+    "place_token": "demo-area",
+    "unit": "hPa",
+    "samples": [
+      {
+        "valid_at": "2026-11-10T02:00:00Z",
+        "pressure_msl": 1014.2
+      },
+      {
+        "valid_at": "2026-11-10T08:00:00Z",
+        "pressure_msl": 1008.7
+      }
+    ],
+    "available_at": "2026-11-10T08:05:00Z",
+    "note": "Historical display only. Values became available after the 08:00 prediction cut-off."
+  },
+  "expected": {
+    "calendar_days": 30,
+    "reviewed_days": 24,
+    "unreviewed_days": 6,
+    "confirmed_days_without_headache_or_migraine": 16,
+    "migraine_attacks_started": 4,
+    "migraine_days": 5,
+    "migraine_days_with_pain": 4,
+    "migraine_episodes_without_pain": 1,
+    "separate_headache_episodes": 3,
+    "headache_only_days": 3,
+    "any_head_pain_days": 7,
+    "any_headache_or_migraine_days": 8,
+    "closed_migraine_minutes": 975,
+    "median_closed_migraine_minutes": 225,
+    "acute_doses": 6,
+    "acute_use_days": 5,
+    "preventive_taken_days": 23,
+    "preventive_skipped_days": 1,
+    "follow_ups_acute": {
+      "better": 3,
+      "same": 1,
+      "worse": 0,
+      "missing": 2
+    },
+    "neck_stiffness_08_to_20": {
+      "with": {
+        "onsets": 3,
+        "eligible": 6
+      },
+      "without": {
+        "onsets": 1,
+        "eligible": 14
+      },
+      "difference_percentage_points_1dp": 42.9,
+      "status": "descriptive_only"
+    },
+    "M1_first_symptom_to_start_minutes": 155,
+    "pressure_change_6h_hpa": -5.5,
+    "pressure_usable_for_0800_prediction": false,
+    "public_forecast_available": false
+  },
+  "csv_contract": {
+    "notes": "Partial reference rows only, with stable sample aliases for test comparisons. Use fresh file-local IDs for actual exports. Write one BOM at the start of the full file. Negative pressure must retain its numeric sign.",
+    "header": [
+      "schema_version",
+      "period_start",
+      "period_end",
+      "report_zone",
+      "row_type",
+      "record_id",
+      "episode_id",
+      "local_date",
+      "local_time",
+      "started_at",
+      "ended_at",
+      "recorded_at",
+      "metric",
+      "value",
+      "unit",
+      "status",
+      "numerator",
+      "denominator",
+      "source",
+      "notes"
+    ],
+    "example_text_without_bom": "schema_version,period_start,period_end,report_zone,row_type,record_id,episode_id,local_date,local_time,started_at,ended_at,recorded_at,metric,value,unit,status,numerator,denominator,source,notes\r\n1,2026-11-01,2026-11-30,Europe/London,summary,,,,,,,,migraine_attacks_started,4,attacks,,,,,\r\n1,2026-11-01,2026-11-30,Europe/London,summary,,,,,,,,acute_use_days,5,days,,,,,\r\n1,2026-11-01,2026-11-30,Europe/London,episode,E1,E1,2026-11-03,09:45:00,2026-11-03T09:45:00Z,2026-11-03T14:15:00Z,,migraine,270,min,ended,,,manual,\r\n1,2026-11-01,2026-11-30,Europe/London,symptom,S1,E1,2026-11-03,07:10:00,2026-11-03T07:10:00Z,,2026-11-03T07:10:00Z,neck_stiffness,,,,,,manual,\r\n1,2026-11-01,2026-11-30,Europe/London,medicine,RX1,E1,2026-11-03,10:00:00,2026-11-03T10:00:00Z,,,Example A,1,test_unit,taken,,,manual,\r\n1,2026-11-01,2026-11-30,Europe/London,outcome,RX1,E1,2026-11-03,12:00:00,2026-11-03T12:00:00Z,,,relief,,,better,,,manual,\r\n1,2026-11-01,2026-11-30,Europe/London,weather,W1,,2026-11-10,08:00:00,2026-11-10T08:00:00Z,,2026-11-10T08:05:00Z,pressure_change_6h,-5.5,hPa,,,,synthetic,\r\n1,2026-11-01,2026-11-30,Europe/London,pattern,,,,,,,,neck_stiffness_present_12h,50.0,percent,descriptive_only,3,6,,\r\n1,2026-11-01,2026-11-30,Europe/London,pattern,,,,,,,,neck_stiffness_absent_12h,7.1,percent,descriptive_only,1,14,,\r\n"
+  },
+  "access_tests": {
+    "independent_of_diary_data": true,
+    "first_save_utc": "2026-11-01T09:00:00Z",
+    "free_until_exclusive": "2026-12-31T09:00:00Z",
+    "price_gbp_per_month": "1.99",
+    "cases": [
+      {
+        "name": "First hour",
+        "now_utc": "2026-11-01T10:00:00Z",
+        "verified_store_state": "none",
+        "valid_complimentary_scopes": [],
+        "expected": {
+          "new_log": true,
+          "download_pdf": false,
+          "download_csv": false,
+          "read_existing": true,
+          "close_active": true,
+          "personal_data_request": true,
+          "admin": false
+        }
+      },
+      {
+        "name": "Last free second",
+        "now_utc": "2026-12-31T08:59:59Z",
+        "verified_store_state": "none",
+        "valid_complimentary_scopes": [],
+        "expected": {
+          "new_log": true,
+          "download_pdf": false,
+          "download_csv": false,
+          "read_existing": true,
+          "close_active": true,
+          "personal_data_request": true,
+          "admin": false
+        }
+      },
+      {
+        "name": "Exact expiry",
+        "now_utc": "2026-12-31T09:00:00Z",
+        "verified_store_state": "none",
+        "valid_complimentary_scopes": [],
+        "expected": {
+          "new_log": false,
+          "download_pdf": false,
+          "download_csv": false,
+          "read_existing": true,
+          "close_active": true,
+          "personal_data_request": true,
+          "admin": false
+        }
+      },
+      {
+        "name": "Pending payment",
+        "now_utc": "2026-12-31T09:00:01Z",
+        "verified_store_state": "pending",
+        "valid_complimentary_scopes": [],
+        "expected": {
+          "new_log": false,
+          "download_pdf": false,
+          "download_csv": false,
+          "read_existing": true,
+          "close_active": true,
+          "personal_data_request": true,
+          "admin": false
+        }
+      },
+      {
+        "name": "Active subscription",
+        "now_utc": "2026-12-31T09:01:40Z",
+        "verified_store_state": "active",
+        "valid_complimentary_scopes": [],
+        "expected": {
+          "new_log": true,
+          "download_pdf": true,
+          "download_csv": true,
+          "read_existing": true,
+          "close_active": true,
+          "personal_data_request": true,
+          "admin": false
+        }
+      },
+      {
+        "name": "Cancellation with paid time remaining",
+        "now_utc": "2027-01-01T09:00:00Z",
+        "verified_store_state": "cancelled_paid_through",
+        "valid_complimentary_scopes": [],
+        "expected": {
+          "new_log": true,
+          "download_pdf": true,
+          "download_csv": true,
+          "read_existing": true,
+          "close_active": true,
+          "personal_data_request": true,
+          "admin": false
+        }
+      },
+      {
+        "name": "Billing grace confirmed",
+        "now_utc": "2027-01-01T09:00:00Z",
+        "verified_store_state": "grace",
+        "valid_complimentary_scopes": [],
+        "expected": {
+          "new_log": true,
+          "download_pdf": true,
+          "download_csv": true,
+          "read_existing": true,
+          "close_active": true,
+          "personal_data_request": true,
+          "admin": false
+        }
+      },
+      {
+        "name": "Access on hold",
+        "now_utc": "2027-01-01T09:00:00Z",
+        "verified_store_state": "hold",
+        "valid_complimentary_scopes": [],
+        "expected": {
+          "new_log": false,
+          "download_pdf": false,
+          "download_csv": false,
+          "read_existing": true,
+          "close_active": true,
+          "personal_data_request": true,
+          "admin": false
+        }
+      },
+      {
+        "name": "Full grant",
+        "now_utc": "2027-01-01T09:00:00Z",
+        "verified_store_state": "none",
+        "valid_complimentary_scopes": [
+          "log",
+          "download"
+        ],
+        "expected": {
+          "new_log": true,
+          "download_pdf": true,
+          "download_csv": true,
+          "read_existing": true,
+          "close_active": true,
+          "personal_data_request": true,
+          "admin": false
+        }
+      },
+      {
+        "name": "Report-only grant",
+        "now_utc": "2027-01-01T09:00:00Z",
+        "verified_store_state": "none",
+        "valid_complimentary_scopes": [
+          "download"
+        ],
+        "expected": {
+          "new_log": false,
+          "download_pdf": true,
+          "download_csv": true,
+          "read_existing": true,
+          "close_active": true,
+          "personal_data_request": true,
+          "admin": false
+        }
+      },
+      {
+        "name": "Log-only grant",
+        "now_utc": "2027-01-01T09:00:00Z",
+        "verified_store_state": "expired",
+        "valid_complimentary_scopes": [
+          "log"
+        ],
+        "expected": {
+          "new_log": true,
+          "download_pdf": false,
+          "download_csv": false,
+          "read_existing": true,
+          "close_active": true,
+          "personal_data_request": true,
+          "admin": false
+        }
+      },
+      {
+        "name": "Original window still valid",
+        "now_utc": "2026-12-30T09:00:00Z",
+        "verified_store_state": "refunded",
+        "valid_complimentary_scopes": [],
+        "expected": {
+          "new_log": true,
+          "download_pdf": false,
+          "download_csv": false,
+          "read_existing": true,
+          "close_active": true,
+          "personal_data_request": true,
+          "admin": false
+        }
+      },
+      {
+        "name": "Grant revoked while paid",
+        "now_utc": "2027-01-01T09:00:00Z",
+        "verified_store_state": "active",
+        "valid_complimentary_scopes": [],
+        "expected": {
+          "new_log": true,
+          "download_pdf": true,
+          "download_csv": true,
+          "read_existing": true,
+          "close_active": true,
+          "personal_data_request": true,
+          "admin": false
+        }
+      }
+    ]
+  }
+}

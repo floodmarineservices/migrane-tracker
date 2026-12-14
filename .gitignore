@@ -1,0 +1,16 @@
+.gradle/
+build/
+.idea/
+*.iml
+local.properties
+.DS_Store
+.env
+.env.*
+!.env.example
+/services/api/vendor/
+/services/api/node_modules/
+/services/api/storage/*.key
+/services/api/database/*.sqlite
+xcuserdata/
+DerivedData/
+*.xcframework
