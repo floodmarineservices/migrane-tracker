@@ -33,5 +33,43 @@ jobs:
       - run: vendor/bin/pint --test
       - run: php artisan test
 
-  # iOS/watchOS and Android builds are added once the app projects compile locally
-  # (they need Xcode on macOS and the Android SDK). No paid runner time is used.
+  android:
+    name: Android app (debug build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14.3' }
+      - name: Build debug APK
+        working-directory: apps/android
+        run: gradle :app:assembleDebug --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with: { name: migrane-tracker-android-debug, path: apps/android/app/build/outputs/apk/debug/*.apk, retention-days: 14 }
+
+  ios:
+    name: iPhone app (simulator build)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - name: Shared engine as XCFramework
+        working-directory: core
+        run: ./gradlew assembleMigraneCoreReleaseXCFramework --no-daemon --stacktrace
+      - name: Generate Xcode project
+        working-directory: apps/apple
+        run: brew install xcodegen && xcodegen
+      - name: Build for simulator (unsigned)
+        working-directory: apps/apple
+        run: |
+          xcodebuild -project MigraneTracker.xcodeproj -scheme MigraneTracker \
+            -sdk iphonesimulator -configuration Debug -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build | tail -200
+          test "${PIPESTATUS[0]}" -eq 0
+      - name: Package simulator app
+        working-directory: apps/apple
+        run: cd build/Build/Products/Debug-iphonesimulator && zip -qr "$GITHUB_WORKSPACE/MigraneTracker-simulator.zip" MigraneTracker.app
+      - uses: actions/upload-artifact@v4
+        with: { name: migrane-tracker-ios-simulator, path: MigraneTracker-simulator.zip, retention-days: 14 }

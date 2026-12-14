@@ -23,7 +23,8 @@ targets:
     preBuildScripts:
       - name: Build shared engine (MigraneCore.xcframework)
         script: |
-          cd "$SRCROOT/../../core" && ./gradlew assembleMigraneCoreReleaseXCFramework || gradle assembleMigraneCoreReleaseXCFramework
+          # CI builds the XCFramework in an earlier step; locally run it once by hand:
+          test -d "$SRCROOT/../../core/build/XCFrameworks/release/MigraneCore.xcframework" || (cd "$SRCROOT/../../core" && ./gradlew assembleMigraneCoreReleaseXCFramework)
         basedOnDependencyAnalysis: false
     dependencies:
       - framework: ../../core/build/XCFrameworks/release/MigraneCore.xcframework
