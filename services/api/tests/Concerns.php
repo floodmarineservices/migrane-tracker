@@ -2,6 +2,7 @@
 
 namespace Tests;
 
+use App\Domain\Totp;
 use App\Models\Device;
 use App\Models\RoleAssignment;
 use App\Models\User;
@@ -10,7 +11,7 @@ use Illuminate\Support\Str;
 
 trait Concerns
 {
-    protected function account(string $email = null, string $platform = 'ios'): array
+    protected function account(?string $email = null, string $platform = 'ios'): array
     {
         $user = User::create(['email' => $email ?? Str::random(8).'@example.test', 'password' => 'correct horse battery', 'email_verified_at' => now()]);
         $device = Device::create(['user_id' => $user->id, 'platform' => $platform]);
@@ -32,9 +33,9 @@ trait Concerns
 
     protected function stepUp(array $acct): void
     {
-        $secret = \App\Domain\Totp::newSecret();
+        $secret = Totp::newSecret();
         $acct['user']->forceFill(['mfa_secret' => $secret])->save();
-        $this->as($acct)->postJson('/v1/auth/mfa/verify', ['code' => \App\Domain\Totp::code($secret, now()->timestamp)])->assertOk();
+        $this->as($acct)->postJson('/v1/auth/mfa/verify', ['code' => Totp::code($secret, now()->timestamp)])->assertOk();
     }
 
     protected function mutation(string $type, array $payload = [], array $extra = []): array

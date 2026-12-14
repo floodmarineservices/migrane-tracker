@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use App\Services\ProviderVerifier;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns;
@@ -35,7 +36,7 @@ class AuthTest extends TestCase
 
         $this->postJson('/v1/auth/login', ['email' => 'sam@example.test', 'password' => 'wrong password!', 'device' => $this->device])->assertStatus(401);
         $login = $this->postJson('/v1/auth/login', ['email' => 'sam@example.test', 'password' => 'long enough pass', 'device' => $this->device])->assertOk()->json();
-        $this->assertStringStartsWith('$argon2id$', \App\Models\User::first()->password);
+        $this->assertStringStartsWith('$argon2id$', User::first()->password);
 
         $rotated = $this->postJson('/v1/auth/refresh', ['refresh_token' => $login['refresh_token']])->assertOk()->json();
         $this->assertNotSame($login['refresh_token'], $rotated['refresh_token']);
@@ -62,7 +63,8 @@ class AuthTest extends TestCase
     {
         $this->postJson('/v1/auth/provider', ['provider' => 'apple', 'token' => 'x', 'device' => $this->device])->assertStatus(503);
 
-        $this->app->bind(ProviderVerifier::class, fn () => new class implements ProviderVerifier {
+        $this->app->bind(ProviderVerifier::class, fn () => new class implements ProviderVerifier
+        {
             public function verify(string $provider, string $token, ?string $nonce): array
             {
                 return ['issuer' => 'https://appleid.apple.com', 'subject' => $token, 'email' => 'shared@example.test', 'email_verified' => true];
@@ -75,6 +77,6 @@ class AuthTest extends TestCase
         $this->assertFalse($again['new_account']);
         $this->assertSame($first['account_id'], $again['account_id']);
         // Matching email never merges into the email account.
-        $this->assertSame(2, \App\Models\User::count());
+        $this->assertSame(2, User::count());
     }
 }

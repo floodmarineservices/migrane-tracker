@@ -15,4 +15,3 @@ interface StoreVerifier
      */
     public function verify(string $store, string $proof): array;
 }
-

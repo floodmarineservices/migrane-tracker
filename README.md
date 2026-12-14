@@ -23,7 +23,7 @@ what happened beforehand, how often the same signs passed without an attack, and
 
 ```sh
 # Shared engine: report, CSV and access rules against the test month
-cd core && gradle jvmTest
+cd core && ./gradlew jvmTest
 
 # API
 cd services/api && composer install && cp .env.example .env && php artisan key:generate && php artisan test

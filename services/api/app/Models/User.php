@@ -31,10 +31,25 @@ class User extends Authenticatable
         });
     }
 
-    public function identities() { return $this->hasMany(Identity::class); }
-    public function devices() { return $this->hasMany(Device::class); }
-    public function grants() { return $this->hasMany(Grant::class, 'beneficiary_id'); }
-    public function roles() { return $this->hasMany(RoleAssignment::class)->whereNull('revoked_at'); }
+    public function identities()
+    {
+        return $this->hasMany(Identity::class);
+    }
+
+    public function devices()
+    {
+        return $this->hasMany(Device::class);
+    }
+
+    public function grants()
+    {
+        return $this->hasMany(Grant::class, 'beneficiary_id');
+    }
+
+    public function roles()
+    {
+        return $this->hasMany(RoleAssignment::class)->whereNull('revoked_at');
+    }
 
     public function hasRole(string ...$roles): bool
     {

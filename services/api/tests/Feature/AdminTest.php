@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\AuditEvent;
+use App\Models\Grant;
+use App\Models\RoleAssignment;
 use App\Models\StoreSubscription;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
@@ -43,11 +45,11 @@ class AdminTest extends TestCase
         $key = (string) Str::uuid();
         $this->grant($mgr, $target, [], $key)->assertStatus(201)->assertJsonPath('access_after.download_pdf', true);
         $this->grant($mgr, $target, [], $key)->assertOk()->assertJsonPath('duplicate', true);
-        $this->assertSame(1, \App\Models\Grant::count());
+        $this->assertSame(1, Grant::count());
         $this->as($target)->getJson('/v1/access')->assertJsonPath('source', 'complimentary')->assertJsonPath('benefits.download_csv', true);
         $this->as($other)->getJson('/v1/access')->assertJsonPath('benefits.download_csv', false);
 
-        $id = \App\Models\Grant::first()->id;
+        $id = Grant::first()->id;
         $this->as($mgr)->postJson("/v1/admin/grants/$id/revoke", ['reason' => 'Ended'])->assertOk()->assertJsonPath('access_after.download_csv', false);
         $this->assertTrue(AuditEvent::where('action', 'grant.revoked')->exists());
     }
@@ -65,7 +67,7 @@ class AdminTest extends TestCase
         StoreSubscription::create(['user_id' => $paid['user']->id, 'store' => 'apple', 'environment' => 'sandbox', 'product_id' => 'p',
             'original_transaction_hash' => hash('sha256', 'x'), 'state' => 'active', 'paid_through' => now()->addMonth()]);
         $this->grant($owner, $paid)->assertStatus(201)->assertJsonPath('warning', 'store_subscription_active_not_cancelled');
-        $id = \App\Models\Grant::where('beneficiary_id', $paid['user']->id)->value('id');
+        $id = Grant::where('beneficiary_id', $paid['user']->id)->value('id');
         $this->as($owner)->postJson("/v1/admin/grants/$id/revoke", ['reason' => 'Test'])->assertJsonPath('access_after.download_pdf', true);
     }
 
@@ -83,11 +85,11 @@ class AdminTest extends TestCase
         $this->as($mgr)->getJson('/v1/admin/audit')->assertStatus(403);
         $this->as($owner)->postJson('/v1/admin/roles', ['account_id' => $newbie['user']->id, 'reason' => 'help'])->assertStatus(201);
 
-        $ownerRole = \App\Models\RoleAssignment::where('role', 'owner')->value('id');
+        $ownerRole = RoleAssignment::where('role', 'owner')->value('id');
         $this->as($owner)->postJson("/v1/admin/roles/$ownerRole/remove", ['reason' => 'tidy up'])->assertStatus(409)->assertJsonPath('error', 'final_owner');
 
         // Revoke the manager while their screen is open: the next operation fails.
-        $mgrRole = \App\Models\RoleAssignment::where('user_id', $mgr['user']->id)->value('id');
+        $mgrRole = RoleAssignment::where('user_id', $mgr['user']->id)->value('id');
         $this->as($owner)->postJson("/v1/admin/roles/$mgrRole/remove", ['reason' => 'left'])->assertNoContent();
         $this->as($mgr)->getJson('/v1/admin/overview')->assertStatus(403);
 

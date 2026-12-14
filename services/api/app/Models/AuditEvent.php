@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 use LogicException;
 
 /** Append-only. Updates and deletes are refused. */
@@ -25,7 +26,7 @@ class AuditEvent extends Model
         return self::create([
             'action' => $action, 'actor_id' => $actor, 'target_id' => $target,
             'old_state' => $old, 'new_state' => $new, 'reason' => $reason,
-            'request_id' => request()?->header('X-Request-Id') ?? (string) \Illuminate\Support\Str::uuid(),
+            'request_id' => request()?->header('X-Request-Id') ?? (string) Str::uuid(),
         ]);
     }
 }

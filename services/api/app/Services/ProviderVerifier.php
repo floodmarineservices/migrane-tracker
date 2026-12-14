@@ -12,4 +12,3 @@ interface ProviderVerifier
     /** @return array{issuer:string, subject:string, email:?string, email_verified:bool} */
     public function verify(string $provider, string $token, ?string $nonce): array;
 }
-

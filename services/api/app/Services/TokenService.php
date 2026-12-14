@@ -6,6 +6,7 @@ use App\Models\Device;
 use App\Models\RefreshToken;
 use App\Models\User;
 use Illuminate\Support\Str;
+use Laravel\Sanctum\PersonalAccessToken;
 
 /**
  * Short-lived first-party access tokens plus per-device rotating refresh credentials.
@@ -14,6 +15,7 @@ use Illuminate\Support\Str;
 class TokenService
 {
     public const ACCESS_MINUTES = 15;
+
     public const REFRESH_DAYS = 60;
 
     public function issue(User $user, Device $device, ?string $family = null): array
@@ -83,6 +85,6 @@ class TokenService
 
     private function revokeDeviceAccess(string $userId, string $deviceId): void
     {
-        \Laravel\Sanctum\PersonalAccessToken::where('tokenable_id', $userId)->where('name', 'device:'.$deviceId)->delete();
+        PersonalAccessToken::where('tokenable_id', $userId)->where('name', 'device:'.$deviceId)->delete();
     }
 }
