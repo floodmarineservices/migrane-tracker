@@ -1,6 +1,8 @@
+import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
+
 plugins {
-    kotlin("multiplatform") version "2.5.0"
-    kotlin("plugin.serialization") version "2.5.0"
+    kotlin("multiplatform") version "2.4.21"
+    kotlin("plugin.serialization") version "2.4.21"
 }
 
 group = "com.barryflood.migranetracker"
@@ -12,8 +14,9 @@ kotlin {
     // iOS targets build the XCFramework for apps/apple; they need macOS + Xcode.
     val hostIsMac = System.getProperty("os.name").startsWith("Mac")
     if (hostIsMac) {
+        val xcf = XCFramework("MigraneCore")
         listOf(iosArm64(), iosSimulatorArm64(), watchosArm64(), watchosSimulatorArm64()).forEach {
-            it.binaries.framework { baseName = "MigraneCore"; isStatic = true }
+            it.binaries.framework { baseName = "MigraneCore"; isStatic = true; xcf.add(this) }
         }
     }
     compilerOptions { optIn.add("kotlin.time.ExperimentalTime") }
