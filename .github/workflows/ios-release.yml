@@ -14,7 +14,8 @@ concurrency: ios-release
 
 jobs:
   upload:
-    runs-on: macos-15
+    # Intel macOS pool: the arm64 pool has been refusing jobs for lack of capacity.
+    runs-on: macos-15-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
