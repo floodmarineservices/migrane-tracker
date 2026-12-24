@@ -15,8 +15,15 @@ targets:
     sources: [MigraneTracker, Config]
     settings:
       base:
-        # Provisional. Confirm ownership in the Apple Developer team before registering.
+        # Registered on team C9M9GN29VX (the Ulster Radar team) on 2026-12-24.
         PRODUCT_BUNDLE_IDENTIFIER: com.barryflood.migranetracker
+        DEVELOPMENT_TEAM: C9M9GN29VX
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.medical
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_CFBundleDisplayName: Migrane Tracker
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         GENERATE_INFOPLIST_FILE: YES
